@@ -1,19 +1,37 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Fifaliana RAZAFINJOELINA (A) et RAKOTOMANANA Tojonirina (B)
+**Groupe / classe :** s5 Info A
 
 ## Répartition du travail
 
-| Niveau | Personne A | Personne B |
+Personne A : ETU3903. Personne B : ETU3910.
+
+| Niveau | Personne A (ETU3903) | Personne B (ETU3910) |
 |---|---|---|
-| 1 | 3903 | 3910 |
-| 2 | | |
-| 3 | | |
+| 1 | Validation de la demande (R1, R3, R4) : `Validation.php`, route `POST /devis`, contrôleur (`Controleur.php`, `Bungalow.php`) | Disponibilité (R2) : `Disponibilite.php`, appel dans la validation |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7) : `Tarif.php` | Remises, taxe, acompte (R8 à R12) : `Remise.php`, `Devis.php`, affichage du devis |
+| 3 | Annulation (R13, R14) : `Annulation.php`, route `POST /annuler/@id`, table de décision | Réservation sûre (R9, R15) : `Reservation.php`, route `POST /reserver` avec `BEGIN IMMEDIATE`, `concurrence.php` |
+| Bonus | A : prochaine arrivée libre (`prochaineArrivee`, route `POST /libre`, affichage) | B : déclencheur `CHEVAUCHEMENT` (`bonus-declencheur.sql`) |
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+Les routes de `public/index.php` tiennent sur une ligne chacune et appellent une méthode de `Controleur`. Le contrôleur lit le formulaire, appelle les classes de règles et transmet le résultat à la vue `app/views/accueil.php`, qui ne fait qu'afficher. Les règles de gestion sont dans des classes de `src/` (espace de noms `Bungalows`), avec la date du jour toujours passée en paramètre.
+
+| Classe | Rôle |
+|---|---|
+| `Controleur` | Actions des routes (`accueil`, `devis`, `reserver`, `annuler`, `prochaineLibre`) : lit la requête, appelle les règles, affiche la page. |
+| `Validation` | Contrôle de la demande (R1, R3, R4) : vraies dates, ordre, passé, 30 nuits, un adulte, capacité ; renvoie la liste des refus. |
+| `Disponibilite` | Disponibilité (R2) : une requête SQL qui compte réservations `CONFIRMEE` et fermetures en conflit ; bonus A `prochaineArrivee`. |
+| `Tarif` | Prix d'une nuit (R5, R6) : coefficient de saison, majoration week-end ; séjour minimal (R7). |
+| `Remise` | Remises (R8 à R10) : longue durée, fidélité (séjours terminés comptés en base), choix de la plus forte. |
+| `Devis` | Assemble le devis : nuits, sous-total, remise, net, taxe (R11), total, acompte (R12), détail nuit par nuit. |
+| `Reservation` | Enregistre la réservation (net, taxe, acompte versé) ; appelée dans la transaction `BEGIN IMMEDIATE` de `Controleur::reserver` (R15). |
+| `Annulation` | Annulation (R13, R14) : taux selon les jours avant l'arrivée (seuils doublés en haute saison), pénalité, remboursement, reste dû, refus, passage au statut `ANNULEE`. |
+| `Bungalow` | Lecture de la table `bungalow` (un bungalow, la liste). |
+| `Base`, `Dates` | Fournies : connexion SQLite, outils de dates (lire, écart, ajouter, liste des nuits). |
+
+Hors de `src/` : `concurrence.php` (preuve de concurrence avec deux connexions) et `bonus-declencheur.sql` (déclencheur `CHEVAUCHEMENT`).
 
 ## Cas limites repérés (au moins 5)
 
