@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12/2026 11h 47 | 1 | Validation simple (R1,R3,R4) | `2632938` | 0 | Oblie message d'erreurs,condition specifiques et routes |
 | 2 | 18/1é/26 11h55 | 1 | Validation complete | `52671ec` | 0 | |
 | 3 | 18/12/2026 12h08|1 | Refractoration index.php en Controleur | `d5818e6` | | |
+| 3 | 18/12/2026 13h37| 2 | Ajout tarif coefficient weedend et saison | `ce65b04` | | |
 
 ## Relectures croisées
 

@@ -28,4 +28,14 @@ class Tarif
         return intdiv($base * self::coefficientSaison($nuit) * self::coefficientWeekEnd($nuit) + 5000, 10000);
     }
 
+    public static function sejourMinimale(string $arrivee, string $depart): int
+    {
+        $mjArrivee = substr($arrivee, 5, 5);
+        $mjDepart = substr($depart, 5, 5);
+        if ($mjArrivee >= '07-15' && $mjDepart <= '09-15') {
+            return 7;
+        }
+        return 2;
+    }
+
 }
