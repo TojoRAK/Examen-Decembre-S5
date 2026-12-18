@@ -19,7 +19,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 12h00 | 1 | Contrôle de disponibilité (R2) | `a40a4f0` | | |
-| 2 | | | | | | |
+| 2 | 18/12 12h08 | 1 | Ajout contrôle de disponibilité dans la validation | `2bf16d2` | | |
+| 3 | | | | | | |
 | 3 | | | | | | |
 
 ## Relectures croisées
