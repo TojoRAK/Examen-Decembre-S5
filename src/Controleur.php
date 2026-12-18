@@ -26,7 +26,7 @@ class Controleur
             $devis = Devis::getDevis($demande, $bungalow, $jour);
             $libelleRemise = $devis['remise_pourcentage'] > 0
                 ? 'Remise (' . $devis['remise_type'] . ', '
-                    . $devis['remise_pourcentage'] . ' %)'
+                . $devis['remise_pourcentage'] . ' %)'
                 : 'Remise';
 
             $resultat = [
@@ -54,16 +54,67 @@ class Controleur
     public static function annuler(string $id): void
     {
         $r = Annulation::annuler(Base::ouvrir(), (int) $id, self::jourDuFormulaire());
-        $ar = fn (int $n) => number_format($n, 0, ',', ' ') . ' Ar';
+        $ar = fn(int $n) => number_format($n, 0, ',', ' ') . ' Ar';
 
         $message = isset($r['erreurs'])
             ? ['type' => 'erreur', 'texte' => 'Annulation refusée : ' . implode(' ', $r['erreurs'])]
-            : ['type' => 'ok', 'texte' => "Réservation n° {$r['id']} annulée ({$r['jours_avant']} jour(s) avant l'arrivée). "
-                . "Pénalité {$r['taux']} % : " . $ar($r['penalite'])
-                . ', remboursement : ' . $ar($r['remboursement'])
-                . ', reste dû : ' . $ar($r['reste_du']) . '.'];
+            : [
+                'type' => 'ok',
+                'texte' => "Réservation n° {$r['id']} annulée ({$r['jours_avant']} jour(s) avant l'arrivée). "
+                    . "Pénalité {$r['taux']} % : " . $ar($r['penalite'])
+                    . ', remboursement : ' . $ar($r['remboursement'])
+                    . ', reste dû : ' . $ar($r['reste_du']) . '.'
+            ];
 
         self::page(['message' => $message]);
+    }
+    public static function reserver(): void
+    {
+
+        $demande = self::demande();
+        $db = Base::ouvrir();
+        $bungalow = Bungalow::trouver($db, $demande['id_bungalow']);
+        $jour = self::jourDuFormulaire();
+        $transaction = false;
+
+        try {
+            $db->exec('BEGIN IMMEDIATE');
+            $transaction = true;
+
+            $erreurs = Validation::verifierDemande(
+                $bungalow,
+                $demande,
+                $jour
+            );
+
+            if ($erreurs) {
+                $db->exec('ROLLBACK');
+                $transaction = false;
+
+                self::page([
+                    'saisie' => $demande,
+                    'resultat' => ['erreurs' => $erreurs],
+                ]);
+                return;
+            }
+
+            $devis = Devis::getDevis($demande, $bungalow, $jour);
+
+            Reservation::creer($demande, $jour, $devis, $db);
+
+            $db->exec('COMMIT');
+            $transaction = false;
+
+            Flight::redirect('/');
+            return;
+        } catch (\Throwable $exception) {
+            if ($transaction) {
+                $db->exec('ROLLBACK');
+            }
+
+            throw $exception;
+        }
+
     }
 
     /**
