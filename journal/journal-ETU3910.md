@@ -17,12 +17,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 12h00 | 1 | Contrôle de disponibilité (R2) | `a40a4f0` | | |
-| 2 | 18/12 12h08 | 1 | Ajout contrôle de disponibilité dans la validation | `2bf16d2` | | |
-| 3 | 18/12 12h30 | 1 | Correction disponibilité | `7dc25ea` | Vanille 2/0 02 Mars -> 04 Mars : refus | Oubli de vérification de fermeture et statut, corrigé |
-| 4 | 12h39 | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 12h35 | 1 | Vérification de disponibilité (R2), intégrée à la validation | `7dc25ea` | Ylang 14 → 16 janvier : refus ; Vanille 2 → 4 mars : refus | Regroupement de la requête de conflit, de son appel dans la validation et de la prise en compte des fermetures et des réservations annulées |
+| 2 | 18/12 13h59 | 2 | Calcul des remises de longue durée et de fidélité (R8–R10) | `13a772f` | 7 nuits : 10 % ; 14 nuits : 15 % ; fidélité 8 % non cumulée | La remise la plus forte est retenue ; en cas d'égalité, la remise longue durée est prioritaire |
+| 3 | 18/12 14h12 | 2 | Calcul du devis : taxes, acompte et total (R5–R12) | `a17a6bd` | Vanille 4 → 7 février : net 612 000 Ar, taxe 12 000 Ar, acompte 184 000 Ar | Regroupement des fonctions taxe/acompte et du calcul nuit par nuit avec tarif et remise |
+| 4 | 18/12 14h17 | 2 | Affichage du devis dans le résultat de la page d'accueil | `5df2105` | Vanille 4 → 7 février : détail, sous-total, remise, net, taxe, total et acompte affichés | Le devis n'est calculé que si la demande est valide |
 
 ## Relectures croisées
 
