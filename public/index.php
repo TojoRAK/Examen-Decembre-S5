@@ -10,9 +10,9 @@ Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 Flight::route('GET /', [Controleur::class, 'accueil']);
 Flight::route('POST /devis', [Controleur::class, 'devis']);
+Flight::route('POST /annuler/@id', [Controleur::class, 'annuler']);
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();

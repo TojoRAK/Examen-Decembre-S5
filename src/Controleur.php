@@ -51,6 +51,21 @@ class Controleur
         ]);
     }
 
+    public static function annuler(string $id): void
+    {
+        $r = Annulation::annuler(Base::ouvrir(), (int) $id, self::jourDuFormulaire());
+        $ar = fn (int $n) => number_format($n, 0, ',', ' ') . ' Ar';
+
+        $message = isset($r['erreurs'])
+            ? ['type' => 'erreur', 'texte' => 'Annulation refusée : ' . implode(' ', $r['erreurs'])]
+            : ['type' => 'ok', 'texte' => "Réservation n° {$r['id']} annulée ({$r['jours_avant']} jour(s) avant l'arrivée). "
+                . "Pénalité {$r['taux']} % : " . $ar($r['penalite'])
+                . ', remboursement : ' . $ar($r['remboursement'])
+                . ', reste dû : ' . $ar($r['reste_du']) . '.'];
+
+        self::page(['message' => $message]);
+    }
+
     /**
      * Affiche la page. Variables transmises à la vue (toutes facultatives) :
      *   saisie    : tableau des champs du formulaire, pour les réafficher
