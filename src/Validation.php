@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 class Validation
 {
     public static function verifierDates(string $arrivee, string $depart, string $jour): array
@@ -38,13 +40,18 @@ class Validation
         return $refus;
     }
 
-    public static function verifierDemande(?array $bungalow, array $demande, string $jour): array
+    public static function verifierDemande(PDO $db, ?array $bungalow, array $demande, string $jour): array
     {
         if ($bungalow === null) {
             return ['Bungalow inconnu.'];
         }
         $refus = self::verifierDates($demande['arrivee'], $demande['depart'], $jour);
-        if(!Disponibilite::estLibre($bungalow['id'],$demande['arrivee'], $demande['depart'])){
+        if (!Disponibilite::estLibre(
+            $db,
+            (int) $bungalow['id'],
+            $demande['arrivee'],
+            $demande['depart']
+        )) {
             $refus[] = "Bungalow occupé";
         }
         if ($refus) {
