@@ -25,7 +25,11 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| Palier 1 | 14 jours ou plus → 0 % | 28 jours ou plus → 0 % |
+| Palier 2 | 7 à 13 jours → 30 % | 14 à 27 jours → 30 % |
+| Palier 3 | 2 à 6 jours → 70 % | 4 à 13 jours → 70 % |
+| Palier 4 | 0 ou 1 jour, ou arrivée dépassée → 100 % | 0 à 3 jours, ou arrivée dépassée → 100 % |
+| Refus | annulation le jour du départ ou après, réservation déjà annulée ou inconnue | idem |
 
 ## Réponses aux questions
 
