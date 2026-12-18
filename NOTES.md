@@ -19,7 +19,15 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1, R4 | Date invalide ou départ égal à l'arrivée | Refuser la demande ; pour une date invalide, n'afficher que le refus de date | `30/02/2027 → 04/03/2027` et `10/02/2027 → 10/02/2027` |
+| 2 | R2 | Une arrivée tombe exactement le jour du départ d'une réservation | Accepter, car les intervalles sont `[arrivée, départ[` | Ylang `10 → 14` puis nouvelle demande `14 → 16` |
+| 3 | R2 | Un séjour touche le début ou la fin d'une fermeture | Accepter si le séjour se termine au début de la fermeture ou commence à sa fin | Vanille `27/02 → 01/03` accepté ; `04/03 → 06/03` accepté pour une fermeture `02/03 → 04/03` |
+| 4 | R3 | Les enfants comptent par groupes de deux places | Calculer `adultes + ceil(enfants / 2)` ; refuser seulement si la capacité est dépassée | Vanille `2 adultes / 4 enfants` accepté, `2 / 5` refusé |
+| 5 | R5, R14 | Une période de haute saison traverse le changement d'année | Tester séparément `15/12 → 31/12` et `01/01 → 05/01` ; seule la nuit d'arrivée intervient pour R14 | Arrivée le `25/12` classée haute saison ; arrivée le `06/01` classée basse saison |
+| 6 | R8 | Séjour de 14 nuits également éligible au seuil de 7 nuits | Tester le seuil de 14 nuits avant celui de 7 : remise de 15 %, pas 10 % | Devis Baobab `01/03 → 15/03` |
+| 7 | R11 | Séjour de plus de 7 nuits | Limiter la taxe aux 7 premières nuits ; les enfants sont exonérés | 14 nuits, 2 adultes : `2 000 × 2 × 7 = 28 000 Ar` |
+| 8 | R9, R10 | Client fidèle pendant un séjour contenant une nuit de haute saison | La remise fidélité est non applicable ; hors haute saison, elle est comparée à la remise longue durée | Exemple E : aucune remise ; exemple D : fidélité 8 % |
+| 9 | R15 | Deux clients réservent le même bungalow simultanément | Garder disponibilité et insertion dans une transaction `BEGIN IMMEDIATE` ; la seconde demande est refusée | `concurrence.php` : sans verrou 2 réservations, avec verrou 1 seule |
 
 ## Table de décision de l'annulation
 
