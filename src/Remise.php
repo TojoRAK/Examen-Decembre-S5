@@ -59,16 +59,35 @@ class Remise
         $stmt->execute();
 
         $nb_sejours = (int) $stmt->fetchColumn();
-        if(self::contientHauteSaison($debut, $fin)){
+        if (self::contientHauteSaison($debut, $fin)) {
             return 0;
         }
-        if($nb_sejours >= 5){
+        if ($nb_sejours >= 5) {
             return 8;
         }
-        if($nb_sejours >= 2){
+        if ($nb_sejours >= 2) {
             return 5;
         }
         return 0;
+    }
+
+    public static function getRemiseFinale($reservation): int
+    {
+        $debut = new \DateTimeImmutable($reservation['debut']);
+        $fin = new \DateTimeImmutable($reservation['fin']);
+
+        $nbNuits = $debut->diff($fin)->days;
+
+        $remiseLongueDuree = self::remiseLongueDuree($nbNuits);
+
+        $remiseFidelite = self::remiseFidelite(
+            $reservation['email'],
+            $reservation['debut'],
+            $reservation['fin'],
+            $reservation['date_simulation']
+        );
+
+        return max($remiseLongueDuree, $remiseFidelite);
     }
 
 }
