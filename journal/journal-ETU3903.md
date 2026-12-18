@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12/2026 12h08|1 | Refractoration index.php en Controleur | `d5818e6` | | |
 | 3 | 18/12/2026 13h37| 2 | Ajout tarif coefficient weedend et saison | `ce65b04` | | |
 | 3 | 18/12/2026 13h42| 2 | Ajout verification sejour minimale | `51decac` | | |
+| 3 | 18/12/2026 15:02| 3 | calcul pénalité,remboursement,monatnt du,seuil doublés haute saison | `d52e8bf` | | |
 
 ## Relectures croisées
 
