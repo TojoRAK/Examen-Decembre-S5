@@ -63,6 +63,7 @@ Client A                         Client B
    |                                | → refusé ou bloqué
    | COMMIT                         |
 ```
+7. Non, le déclencheur ne rend pas BEGIN IMMEDIATE inutile. Le TRIGGER ajoute une protection supplémentaire au niveau de la base : même un INSERT direct ne peut pas créer de chevauchement. BEGIN IMMEDIATE, lui, verrouille immédiatement la transaction, il protège la logique de réservation.
 
 ## Bogue le plus instructif
 

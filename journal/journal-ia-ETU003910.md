@@ -22,7 +22,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 18/12 12h30 | ChatGPT, 5.6 Luna  | Correction de la requête de disponibilité (UNION ALL) | Gardée | | Vanille 2/0 02 Mars -> 04 Mars | `7dc25ea` |
 | 2 | 18/12 13h59 | ChatGPT, 5.6 Luna | Fonctions utilitaires de hautes saisons | Gardée | | niveau 2 - E | `13a772f` |
 | 3 | 18/12 15h40 | ChatGPT, 5.6 Luna | Structuration de concurrence.php | Gardée | | | `38f4be8` |
-| 4 | 18/12 15h40 | ChatGPT, 5.6 Luna | Je lui ai expliqué le schéma et il a dessiné en .md | Gardée | | | |
+| 4 | 18/12 16h00 | ChatGPT, 5.6 Luna | Je lui ai expliqué le schéma et il a dessiné en .md | Gardée | | | `9332765` |
+| 5 | 18/12 16h10 | ChatGPT, 5.6 Luna | Syntaxe pour le TRIGGER | Gardée | | |  |
 
 ## Bilan personnel (trois à cinq lignes)
 
