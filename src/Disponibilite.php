@@ -8,7 +8,7 @@ use Flight;
 class Disponibilite
 {
 
-    public static function estLibre($bungalowId, $arrivee, $depart, $ignorerId = null): bool
+    public static function estLibre($db, $bungalowId, $arrivee, $depart): bool
     {
         $sql = "SELECT COUNT(*)
                     FROM (
@@ -34,7 +34,6 @@ class Disponibilite
         //     $params[':ignorerId'] = $ignorerId;
         // }
 
-        $db = Base::ouvrir();
         $stmt = $db->prepare($sql);
         $stmt->execute([
             $bungalowId,
