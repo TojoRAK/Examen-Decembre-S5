@@ -1,32 +1,53 @@
 <?php
+declare(strict_types=1);
+
 namespace Bungalows;
 
 class Validation
 {
+    public static function verifierDates(string $arrivee, string $depart, string $jour): array
+    {
+        if (Dates::lire($arrivee) === null || Dates::lire($depart) === null) {
+            return ['Date invalide : utilisez une vraie date au format AAAA-MM-JJ.'];
+        }
+        $refus = [];
+        if ($depart <= $arrivee) {
+            $refus[] = "Le départ doit être strictement après l'arrivée.";
+        }
+        if ($arrivee < $jour) {
+            $refus[] = "L'arrivée ne peut pas être dans le passé.";
+        }
+        return $refus;
+    }
     public static function verifierSejour(int $capacite, int $nbNuits, int $adultes, int $enfants): array
     {
         $refus = [];
-        if ($adultes + $enfants > $capacite) {
-            $refus[] = 'capacité';
-        }
-        if ($nbNuits < 1) {
-            $refus[] = 'durée';
+        if ($nbNuits > 30) {
+            $refus[] = "Un séjour dure 30 nuits au plus ($nbNuits demandées).";
         }
         if ($adultes < 1) {
-            $refus[] = 'adulte';
+            $refus[] = 'Il faut au moins un adulte.';
+        }
+        if ($enfants < 0) {
+            $refus[] = "Le nombre d'enfants ne peut pas être négatif.";
+        }
+        $places = $adultes + intdiv(max(0, $enfants) + 1, 2);
+        if ($places > $capacite) {
+            $refus[] = "Capacité dépassée : $places places demandées pour $capacite.";
         }
         return $refus;
     }
 
-    public static function verifierDates(string $arrivee, string $depart, string $ajd): array
+    public static function verifierDemande(?array $bungalow, array $demande, string $jour): array
     {
-        $refus = [];
-        if ($arrivee >= $depart) {
-            $refus[] = 'ordre';
+        if ($bungalow === null) {
+            return ['Bungalow inconnu.'];
         }
-        if ($arrivee < $ajd) {
-            $refus[] = 'passé';
+        $refus = self::verifierDates($demande['arrivee'], $demande['depart'], $jour);
+        if ($refus) {
+            return $refus;
         }
-        return $refus;
+        $nbNuits = Dates::ecartJours($demande['arrivee'], $demande['depart']);
+        return self::verifierSejour((int) $bungalow['capacite'], $nbNuits, $demande['adultes'], $demande['enfants']);
     }
 }
