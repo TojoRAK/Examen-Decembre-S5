@@ -18,12 +18,35 @@ class Controleur
         $db = Base::ouvrir();
 
         $bungalow = Bungalow::trouver($db, $demande['id_bungalow']);
-        $erreurs = Validation::verifierDemande($bungalow, $demande, self::jourDuFormulaire());
-        // R2 (disponibilité) eto
+        $jour = self::jourDuFormulaire();
+        $erreurs = Validation::verifierDemande($bungalow, $demande, $jour);
+
+        $resultat = ['erreurs' => $erreurs];
+        if (!$erreurs) {
+            $devis = Devis::getDevis($demande, $bungalow, $jour);
+            $libelleRemise = $devis['remise_pourcentage'] > 0
+                ? 'Remise (' . $devis['remise_type'] . ', '
+                    . $devis['remise_pourcentage'] . ' %)'
+                : 'Remise';
+
+            $resultat = [
+                'lignes' => [
+                    ['Nombre de nuits', $devis['nb_nuits'] . ' nuit(s)'],
+                    ['Sous-total', $devis['sous_total']],
+                    [$libelleRemise, $devis['remise']],
+                    ['Net', $devis['net']],
+                    ['Taxe de séjour', $devis['taxe']],
+                    ['Total', $devis['total']],
+                    ['Acompte à verser', $devis['acompte']],
+                ],
+                'detail' => $devis['detail'],
+                'reservable' => true,
+            ];
+        }
 
         self::page([
             'saisie' => $demande,
-            'resultat' => $erreurs ? ['erreurs' => $erreurs] : null,
+            'resultat' => $resultat,
             'message' => $erreurs ? null : ['type' => 'ok', 'texte' => 'Demande acceptable.'],
         ]);
     }
