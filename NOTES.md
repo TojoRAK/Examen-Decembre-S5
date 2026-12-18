@@ -40,6 +40,30 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 5. Selon R14, seule la nuit d'arrivée décide si les seuils sont doubles :arivée le 14 juillet 2027 : sasion moyenne,donc seuils normaux. 13 jours avant tombe das "7 a 13 jours" -> 30% tandis que arrivée le 15 juillet 2027 :haute saison,donc seuils doublés 13 jours avant tombe dans le palier « 4 à 13 jours » → 70 %.
 6. - l'argent : le montant versé, la pénalité retenue et le remboursement (ou le reste dû). Sans eux, impossible de savoir combien rembourser au client ou combien il doit encore ;
     - la trace de l'annulation : la date d'annulation et qui avait réservé quoi (client, bungalow, dates). Elle ne pourrait plus répondre à un client qui conteste, ni suivre ses annulations.
+7. Sans Verrou : 
+```
+Client A                         Client B
+   |                                |
+   | Vérifie : bungalow libre       |
+   | ← 0 conflit                    |
+   |                                | Vérifie : bungalow libre
+   |                                | ← 0 conflit
+   | Insère la réservation          |
+   |                                | Insère la réservation
+   |                                | → double réservation
+```
+Avec verrou : 
+```
+Client A                         Client B
+   |                                |
+   | BEGIN IMMEDIATE                |
+   | → verrou d'écriture obtenu     |
+   | Vérifie puis insère            |
+   |                                | BEGIN IMMEDIATE
+   |                                | → refusé ou bloqué
+   | COMMIT                         |
+```
+7. Non, le déclencheur ne rend pas BEGIN IMMEDIATE inutile. Le TRIGGER ajoute une protection supplémentaire au niveau de la base : même un INSERT direct ne peut pas créer de chevauchement. BEGIN IMMEDIATE, lui, verrouille immédiatement la transaction, il protège la logique de réservation.
 
 ## Bogue le plus instructif
 

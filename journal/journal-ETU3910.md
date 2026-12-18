@@ -22,6 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 14h12 | 2 | Calcul du devis : taxes, acompte et total (R5–R12) | `a17a6bd` | Vanille 4 → 7 février : net 612 000 Ar, taxe 12 000 Ar, acompte 184 000 Ar | Regroupement des fonctions taxe/acompte et du calcul nuit par nuit avec tarif et remise |
 | 4 | 18/12 14h17 | 2 | Affichage du devis dans le résultat de la page d'accueil | `5df2105` | Vanille 4 → 7 février : détail, sous-total, remise, net, taxe, total et acompte affichés | Le devis n'est calculé que si la demande est valide |
 | 5 | 18/12 15h20 | 3 | Enregistrement contrôlé d'une réservation dans une transaction (R15) | `e1b8985` | Demande acceptable : réservation enregistrée avec l'acompte comme somme versée | Vérification de disponibilité et insertion avec `BEGIN IMMEDIATE`, puis `COMMIT` ou `ROLLBACK` |
+| 6 | 18/12 15h38 | 3 | Preuve de concurrence et partage de la connexion SQLite (R15) | `38f4be8` | Sans verrou : 2 réservations ; avec `BEGIN IMMEDIATE` : seconde demande refusée, 1 réservation | Le script utilise les méthodes `Disponibilite::estLibre()` et `Reservation::creer()` sur deux connexions et une base temporaire |
 
 ## Relectures croisées
 
