@@ -31,6 +31,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 1. départ1 > arrivée2
 2. La disponibilité doit accepter une arrivée le jour d'un départ car un départ libère un bungalow. Par exemple, un client quitte le bungalow le 14 janvier au matin et un autre client peut y arriver le 14 janvier après le nettoyage.
+3. Non cumulable signifie qu'on ne garde qu'une seule remise, non applicable signifie que les règles de gestions font que la remise n'est pas valide d'après les conditions.
+4. Elle est de 28 000 Ar pour 14 nuits car il y a donc 2 adultes dans la demande.
 
 ## Bogue le plus instructif
 
