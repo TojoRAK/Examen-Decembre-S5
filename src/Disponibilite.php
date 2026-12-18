@@ -10,28 +10,40 @@ class Disponibilite
 
     public static function estLibre($bungalowId, $arrivee, $depart, $ignorerId = null): bool
     {
-        $sql = '
-        SELECT COUNT(*)
-        FROM reservation
-        WHERE id_bungalow = :id
-          AND statut = "CONFIRMEE"
-          AND arrivee < :depart
-          AND depart > :arrivee';
+        $sql = "SELECT COUNT(*)
+                    FROM (
+                        SELECT r.id
+                        FROM reservation r
+                        WHERE r.id_bungalow = ?
+                        AND r.statut = 'CONFIRMEE'
+                        AND r.arrivee < ?
+                        AND r.depart > ?
 
-        $params = [
-            ':id' => $bungalowId,
-            ':arrivee' => $arrivee,
-            ':depart' => $depart,
-        ];
+                        UNION ALL
 
-        if ($ignorerId !== null) {
-            $sql .= ' AND id <> :ignorerId';
-            $params[':ignorerId'] = $ignorerId;
-        }
+                        SELECT f.id
+                        FROM fermeture f
+                        WHERE f.id_bungalow = ?
+                        AND f.debut < ?
+                        AND f.fin > ?
+                    ) AS conflits";
+
+
+        // if ($ignorerId !== null) {
+        //     $sql .= ' AND id <> :ignorerId';
+        //     $params[':ignorerId'] = $ignorerId;
+        // }
 
         $db = Base::ouvrir();
         $stmt = $db->prepare($sql);
-        $stmt->execute($params);
+        $stmt->execute([
+            $bungalowId,
+            $depart,
+            $arrivee,
+            $bungalowId,
+            $depart,
+            $arrivee
+        ]);
 
         return (int) $stmt->fetchColumn() === 0;
     }
