@@ -118,12 +118,44 @@ class Controleur
 
     }
 
+    public static function prochaineLibre(): void
+    {
+        $d = Flight::request()->data;
+        $recherche = [
+            'id_bungalow' => (int) $d->id_bungalow,
+            'nuits' => (int) $d->nuits,
+            'debut' => (string) $d->debut,
+        ];
+        $db = Base::ouvrir();
+        $bungalow = Bungalow::trouver($db, $recherche['id_bungalow']);
+
+        if ($bungalow === null || $recherche['nuits'] < 1 || $recherche['nuits'] > 30 || Dates::lire($recherche['debut']) === null) {
+            self::page([
+                'recherche' => $recherche,
+                'message' => ['type' => 'erreur', 'texte' => 'Recherche impossible : bungalow, nombre de nuits (1 à 30) et date de début valides requis.'],
+            ]);
+            return;
+        }
+
+        $arrivee = Disponibilite::prochaineArrivee($db, $recherche['id_bungalow'], $recherche['nuits'], $recherche['debut']);
+        self::page([
+            'recherche' => $recherche,
+            'libre' => [
+                'bungalow' => $bungalow['nom'],
+                'arrivee' => $arrivee,
+                'depart' => $arrivee !== null ? Dates::ajouter($arrivee, $recherche['nuits']) : null,
+            ],
+        ]);
+    }
+
     /**
      * Affiche la page. Variables transmises à la vue (toutes facultatives) :
      *   saisie    : tableau des champs du formulaire, pour les réafficher
      *   resultat  : ['erreurs' => [textes], 'lignes' => [[libellé, valeur], ...],
      *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
      *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
+     *   recherche : champs du formulaire « prochaine arrivée libre » (bonus A)
+     *   libre     : ['bungalow' => nom, 'arrivee' => date|null, 'depart' => date|null]
      */
     private static function page(array $extra = []): void
     {
@@ -135,6 +167,8 @@ class Controleur
             'saisie' => [],
             'resultat' => null,
             'message' => null,
+            'recherche' => [],
+            'libre' => null,
         ]);
     }
 
