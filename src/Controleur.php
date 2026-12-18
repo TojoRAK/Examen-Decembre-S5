@@ -9,7 +9,17 @@ class Controleur
 {
     public static function accueil(): void
     {
-        self::page();
+        $message = null;
+        $code = (string) Flight::request()->query->message;
+
+        if ($code === 'reservation-creee') {
+            $message = [
+                'type' => 'ok',
+                'texte' => 'Réservation créée avec succès.',
+            ];
+        }
+
+        self::page(['message' => $message]);
     }
 
     public static function devis(): void
@@ -106,7 +116,7 @@ class Controleur
             $db->exec('COMMIT');
             $transaction = false;
 
-            Flight::redirect('/');
+            Flight::redirect('/?message=reservation-creee');
             return;
         } catch (\Throwable $exception) {
             if ($transaction) {
