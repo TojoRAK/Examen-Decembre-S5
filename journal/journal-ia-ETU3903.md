@@ -19,7 +19,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 |18/12/2026 12h22 |Claude Claude-sonnet 5.5 |Make controller to put exsistant functions in index.php  |gardée | | relecture | `d5818e6` |
+| 1 |18/12/2026 12h22 |Claude Claude-sonnet 5.5 | migrer fonctions exsistant dans index.php -> Controleur.php  |gardée | | relecture | `d5818e6` |
 | 2 | 18/12/26 14h48 | Claude Claude-sonnet 5.5 | Completer table annulation dans notes.md | gardée | | relecture | `e76b997` |
 | 3 | 18/12/26 15h23| Claude Claude-sonnet 5.5 | Rendre mes reponses en francais des questions 5 et 6 | gardée | | relecture |`a591c8d` |
 
