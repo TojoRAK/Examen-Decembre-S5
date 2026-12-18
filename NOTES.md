@@ -7,7 +7,7 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | 3903 | 3910 |
 | 2 | | |
 | 3 | | |
 
@@ -29,7 +29,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. départ1 > arrivée2
 2. 
 
 ## Bogue le plus instructif
