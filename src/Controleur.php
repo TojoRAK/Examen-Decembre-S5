@@ -19,7 +19,7 @@ class Controleur
 
         $bungalow = Bungalow::trouver($db, $demande['id_bungalow']);
         $jour = self::jourDuFormulaire();
-        $erreurs = Validation::verifierDemande($bungalow, $demande, $jour);
+        $erreurs = Validation::verifierDemande($db, $bungalow, $demande, $jour);
 
         $resultat = ['erreurs' => $erreurs];
         if (!$erreurs) {
@@ -82,6 +82,7 @@ class Controleur
             $transaction = true;
 
             $erreurs = Validation::verifierDemande(
+                $db,
                 $bungalow,
                 $demande,
                 $jour
