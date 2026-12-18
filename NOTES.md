@@ -37,6 +37,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 2. La disponibilité doit accepter une arrivée le jour d'un départ car un départ libère un bungalow. Par exemple, un client quitte le bungalow le 14 janvier au matin et un autre client peut y arriver le 14 janvier après le nettoyage.
 3. Non cumulable signifie qu'on ne garde qu'une seule remise, non applicable signifie que les règles de gestions font que la remise n'est pas valide d'après les conditions.
 4. Elle est de 28 000 Ar pour 14 nuits car il y a donc 2 adultes dans la demande.
+5. Selon R14, seule la nuit d'arrivée décide si les seuils sont doubles :arivée le 14 juillet 2027 : sasion moyenne,donc seuils normaux. 13 jours avant tombe das "7 a 13 jours" -> 30% tandis que arrivée le 15 juillet 2027 :haute saison,donc seuils doublés 13 jours avant tombe dans le palier « 4 à 13 jours » → 70 %.
+6. - l'argent : le montant versé, la pénalité retenue et le remboursement (ou le reste dû). Sans eux, impossible de savoir combien rembourser au client ou combien il doit encore ;
+    - la trace de l'annulation : la date d'annulation et qui avait réservé quoi (client, bungalow, dates). Elle ne pourrait plus répondre à un client qui conteste, ni suivre ses annulations.
 
 ## Bogue le plus instructif
 
