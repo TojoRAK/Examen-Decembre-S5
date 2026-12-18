@@ -44,6 +44,9 @@ class Validation
             return ['Bungalow inconnu.'];
         }
         $refus = self::verifierDates($demande['arrivee'], $demande['depart'], $jour);
+        if(!Disponibilite::estLibre($bungalow['id'],$demande['arrivee'], $demande['depart'])){
+            $refus[] = "Bungalow occupé";
+        }
         if ($refus) {
             return $refus;
         }
