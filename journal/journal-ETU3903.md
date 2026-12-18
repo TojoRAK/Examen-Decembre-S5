@@ -25,6 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12/2026 13h42| 2 | Ajout verification sejour minimale | `51decac` | | |
 | 3 | 18/12/2026 15:02| 3 | calcul pénalité,remboursement,monatnt du,seuil doublés haute saison | `d52e8bf` | | |
 | 3 | 18/12/2026 15:12| 3 | POSTE annulation + fu=onction annuler | `14e15ad` | | |
+| 3 | 18/12/2026 15:23| 3 | Reponse qs 5 et 6 | `a591c8d` | | |
 
 ## Relectures croisées
 
