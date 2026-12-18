@@ -47,5 +47,14 @@ class Disponibilite
         return (int) $stmt->fetchColumn() === 0;
     }
 
-
+    public static function prochaineArrivee(\PDO $db, int $bungalowId, int $nbNuits, string $debut): ?string
+    {
+        $limite = Dates::ajouter($debut, 365);
+        for ($arrivee = $debut; $arrivee < $limite; $arrivee = Dates::ajouter($arrivee, 1)) {
+            if (self::estLibre($db, $bungalowId, $arrivee, Dates::ajouter($arrivee, $nbNuits))) {
+                return $arrivee;
+            }
+        }
+        return null;
+    }
 }

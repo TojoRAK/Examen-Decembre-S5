@@ -22,9 +22,6 @@ Flight::route('GET /', [Controleur::class, 'accueil']);
 Flight::route('POST /devis', [Controleur::class, 'devis']);
 Flight::route('POST /annuler/@id', [Controleur::class, 'annuler']);
 Flight::route('POST /reserver', [Controleur::class, 'reserver']);
-
-
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
+Flight::route('POST /libre', [Controleur::class, 'prochaineLibre']);
 
 Flight::start();

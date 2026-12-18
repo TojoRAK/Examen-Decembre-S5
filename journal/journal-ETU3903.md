@@ -21,11 +21,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12/2026 11h 47 | 1 | Validation simple (R1,R3,R4) | `2632938` | 0 | Oblie message d'erreurs,condition specifiques et routes |
 | 2 | 18/1é/26 11h55 | 1 | Validation complete | `52671ec` | 0 | |
 | 3 | 18/12/2026 12h08|1 | Refractoration index.php en Controleur | `d5818e6` | | |
-| 3 | 18/12/2026 13h37| 2 | Ajout tarif coefficient weedend et saison | `ce65b04` | | |
-| 3 | 18/12/2026 13h42| 2 | Ajout verification sejour minimale | `51decac` | | |
-| 3 | 18/12/2026 15:02| 3 | calcul pénalité,remboursement,monatnt du,seuil doublés haute saison | `d52e8bf` | | |
-| 3 | 18/12/2026 15:12| 3 | POSTE annulation + fu=onction annuler | `14e15ad` | | |
-| 3 | 18/12/2026 15:23| 3 | Reponse qs 5 et 6 | `a591c8d` | | |
+| 4 | 18/12/2026 13h37| 2 | Ajout tarif coefficient weedend et saison | `ce65b04` | | |
+| 5 | 18/12/2026 13h42| 2 | Ajout verification sejour minimale | `51decac` | | |
+| 6 | 18/12/2026 15:02| 3 | calcul pénalité,remboursement,monatnt du,seuil doublés haute saison | `d52e8bf` | | |
+| 7 | 18/12/2026 15:12| 3 | POSTE annulation + fu=onction annuler | `14e15ad` | | |
+| 8 | 18/12/2026 15:23| 3 | Reponse qs 5 et 6 | `a591c8d` | | |
 
 ## Relectures croisées
 

@@ -112,6 +112,32 @@ $s = $saisie;
   </table>
   <p><small>Date du jour utilisée pour l'annulation : <?= $e($jour) ?> (modifiable dans le formulaire).</small></p>
 </section>
+
+<section>
+  <h2>Prochaine arrivée libre</h2>
+  <form method="post" action="/libre" class="grille">
+    <label>Bungalow
+      <select name="id_bungalow">
+        <?php foreach ($bungalows as $b): ?>
+          <option value="<?= $e($b['id']) ?>" <?= ((int) ($recherche['id_bungalow'] ?? 1) === (int) $b['id']) ? 'selected' : '' ?>><?= $e($b['nom']) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+    <label>Nombre de nuits <input type="number" name="nuits" min="1" max="30" value="<?= $e($recherche['nuits'] ?? 3) ?>"></label>
+    <label>À partir du <input type="date" name="debut" value="<?= $e($recherche['debut'] ?? $jour) ?>"></label>
+    <input type="hidden" name="jour" value="<?= $e($jour) ?>">
+    <label>&nbsp;<button type="submit">Chercher</button></label>
+  </form>
+  <?php if ($libre): ?>
+    <p class="<?= $libre['arrivee'] ? 'ok' : 'erreur' ?>">
+      <?php if ($libre['arrivee']): ?>
+        <?= $e($libre['bungalow']) ?> : première arrivée libre le <strong><?= $e($libre['arrivee']) ?></strong> (départ le <?= $e($libre['depart']) ?>).
+      <?php else: ?>
+        <?= $e($libre['bungalow']) ?> : aucune date libre dans l'année.
+      <?php endif; ?>
+    </p>
+  <?php endif; ?>
+</section>
 </main>
 </body>
 </html>
